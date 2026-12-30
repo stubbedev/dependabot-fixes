@@ -16,7 +16,7 @@ permissions:
 
 jobs:
   vendor-hash:
-    uses: ./.github/workflows/regenerate.yml
+    uses: $/.github/workflows/regenerate.yml
     with:
       recipe: ${{ inputs.recipe }}
       paths: "*.nix"
