@@ -25,4 +25,10 @@ jobs:
         run: |
           nix run . 2>&1 | grep -qF "usage: vendor-hash"
       - name: Lint the scripts and the workflows
-        run: nix shell nixpkgs#shellcheck nixpkgs#actionlint nixpkgs#zizmor -c sh -c 'shellcheck vendor-hash tests/vendor-hash.sh && actionlint && zizmor --offline .'
+        # actionlint 1.7 knows no $/, GitHub's notation for this repository.
+        run: |
+          nix shell nixpkgs#shellcheck nixpkgs#actionlint nixpkgs#zizmor -c sh -euc '
+            shellcheck vendor-hash tests/vendor-hash.sh
+            actionlint -ignore "^reusable workflow call \"[$]/"
+            zizmor --offline .
+          '
