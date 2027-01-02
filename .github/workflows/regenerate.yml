@@ -15,6 +15,10 @@ on:
         description: The message of the commit holding the regenerated files
         type: string
         required: true
+      shell:
+        description: The dev shell of the flake that the recipe runs in
+        type: string
+        default: default
     secrets:
       REGENERATE_DEPLOY_KEY:
         required: false
@@ -41,7 +45,8 @@ jobs:
       - name: Regenerate
         env:
           RECIPE: ${{ inputs.recipe }}
-        run: nix develop -c just "$RECIPE"
+          DEV_SHELL: ${{ inputs.shell }}
+        run: nix develop ".#$DEV_SHELL" -c just "$RECIPE"
       - name: Push the regenerated files to the pull request
         env:
           ALLOWED: ${{ inputs.paths }}

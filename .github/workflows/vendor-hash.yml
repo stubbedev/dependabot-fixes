@@ -7,6 +7,10 @@ on:
         description: The just recipe that rewrites the Nix files holding vendorHash
         type: string
         default: vendor-hash
+      shell:
+        description: The dev shell of the flake that the recipe runs in
+        type: string
+        default: default
     secrets:
       VENDOR_HASH_DEPLOY_KEY:
         required: false
@@ -19,6 +23,7 @@ jobs:
     uses: $/.github/workflows/regenerate.yml
     with:
       recipe: ${{ inputs.recipe }}
+      shell: ${{ inputs.shell }}
       paths: "*.nix"
       message: |
         nix: vendorHash for the bumped modules (#${{ github.event.pull_request.number }})

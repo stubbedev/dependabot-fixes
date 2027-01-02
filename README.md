@@ -47,6 +47,7 @@ jobs:
 | `recipe` | The just recipe that regenerates the files |
 | `paths` | Bash glob patterns, one per line, that every file the recipe changes must match; `*` also matches `/` |
 | `message` | The message of the commit holding the regenerated files |
+| `shell` | The dev shell the recipe runs in, `default` unless given |
 
 | Secret | Required | Purpose |
 | --- | --- | --- |
@@ -117,6 +118,7 @@ jobs:
 | Input | Default | Purpose |
 | --- | --- | --- |
 | `recipe` | `vendor-hash` | The just recipe that rewrites the Nix files holding `vendorHash` |
+| `shell` | `default` | The dev shell the recipe runs in. It must not build a module whose `vendorHash` the recipe rewrites: a stale hash would keep the shell, and so the recipe, from starting |
 
 | Secret | Required | Purpose |
 | --- | --- | --- |
